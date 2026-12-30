@@ -1,0 +1,33 @@
+name: Release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install WinFsp
+        run: choco install winfsp -y --no-progress
+      - name: Build
+        shell: cmd
+        run: |
+          python -m pip install winfspy cryptography pystray pillow pyinstaller || exit /b 1
+          python -m PyInstaller --clean --noupx --noconfirm --onefile --noconsole --name Locksmith --icon locksmith.ico --collect-all winfspy --hidden-import pystray._win32 locksmith.py
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0 >/dev/null 2>&1; then
+            gh release upload v1.0 dist/Locksmith.exe --clobber
+          else
+            gh release create v1.0 dist/Locksmith.exe --title "Locksmith 1.0" --notes "Made by Kushagra"
+          fi
