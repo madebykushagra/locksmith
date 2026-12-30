@@ -17,8 +17,11 @@ A folder that asks for your password. What's inside is stored encrypted.
 
 1. Install [WinFsp](https://winfsp.dev).
 2. Download `Locksmith.exe` and run it.
+3. Choose a master password, then write down the recovery key.
+4. Right-click the lock icon near the clock and choose **Protect a folder...**. Pick a folder on `D:`. **Nothing is protected until you do this.**
+5. Your old files stay readable in a folder ending in `(unencrypted backup)`. Check the locked folder, then delete that backup with Shift+Delete.
 
-Your folder is `D:\stuff\Private`, and the encrypted copy lives in `D:\stuff\LocksmithData`.
+The encrypted copy lives in `D:\stuff\LocksmithData`.
 
 ## Please read this
 
@@ -28,7 +31,7 @@ Your folder is `D:\stuff\Private`, and the encrypted copy lives in `D:\stuff\Loc
 
 ## For developers
 
-With Python 3.11, run `build.bat`. To use other folders, edit the two paths at the top of `locksmith.py`, and the one in `build.bat`.
+With Python 3.11, run `build.bat`. It copies the app to `D:\stuff\Locksmith`. To store encrypted data elsewhere, edit `DATA` at the top of `locksmith.py`.
 
 ## Credits
 
