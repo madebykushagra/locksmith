@@ -2,6 +2,10 @@
 
 A folder that asks for your password. What's inside is stored encrypted.
 
+## Download
+
+[Get the latest version](https://github.com/madebykushagra/locksmith/releases/latest). Windows may warn that the app is unrecognised because it isn't code-signed: choose **More info**, then **Run anyway**. You also need [WinFsp](https://winfsp.dev) installed.
+
 ## What you need
 
 - Windows with [WinFsp](https://winfsp.dev) installed
