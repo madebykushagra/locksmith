@@ -30,6 +30,10 @@ Your folder is `D:\stuff\Private`, and the encrypted copy lives in `D:\stuff\Loc
 
 With Python 3.11, run `build.bat`. To use other folders, edit the two paths at the top of `locksmith.py`, and the one in `build.bat`.
 
+## Credits
+
+Uses WinFsp - Windows File System Proxy, Copyright (C) Bill Zissimopoulos: https://github.com/winfsp/winfsp
+
 ---
 
 *Made by Kushagra*
