@@ -1,0 +1,8 @@
+build/
+dist/
+__pycache__/
+*.exe
+*.log
+keys.json
+*.blob
+*.bin
